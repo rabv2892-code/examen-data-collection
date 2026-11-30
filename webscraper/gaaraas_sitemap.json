@@ -1,0 +1,73 @@
+{
+  "_id": "gaaraas-dakar-auto",
+  "startUrl": ["https://www.gaaraas.com/fr/users/dakar-auto?page=1"],
+  "selectors": [
+    {
+      "id": "pagination",
+      "parentSelectors": ["_root"],
+      "type": "SelectorLink",
+      "selector": "a.next_page",
+      "multiple": false,
+      "delay": 1000
+    },
+    {
+      "id": "lien_detail",
+      "parentSelectors": ["_root", "pagination"],
+      "type": "SelectorLink",
+      "selector": "a.common-ad-card",
+      "multiple": true,
+      "delay": 500
+    },
+    {
+      "id": "titre",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorText",
+      "selector": ".ad-title h2",
+      "multiple": false,
+      "delay": 0
+    },
+    {
+      "id": "annee",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorElementAttribute",
+      "selector": "span[title='Année'] + span",
+      "extractAttribute": "title",
+      "multiple": false,
+      "delay": 0
+    },
+    {
+      "id": "prix",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorText",
+      "selector": ".ad-price .price-wrap",
+      "multiple": false,
+      "delay": 0
+    },
+    {
+      "id": "kilometrage",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorElementAttribute",
+      "selector": "span[title='Kilométrage'] + span",
+      "extractAttribute": "title",
+      "multiple": false,
+      "delay": 0
+    },
+    {
+      "id": "boite_vitesses",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorElementAttribute",
+      "selector": "span[title='Boîte de vitesses'] + span",
+      "extractAttribute": "title",
+      "multiple": false,
+      "delay": 0
+    },
+    {
+      "id": "region",
+      "parentSelectors": ["lien_detail"],
+      "type": "SelectorText",
+      "selector": ".ad-title a",
+      "multiple": false,
+      "delay": 0
+    }
+  ]
+}
